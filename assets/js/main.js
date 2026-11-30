@@ -120,4 +120,28 @@
     }
   });
 
+  // Light / Dark Theme Toggle (Defaults to Light Mode)
+  function applyTheme(theme) {
+    if (theme === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+    }
+  }
+
+  var savedTheme = null;
+  try {
+    savedTheme = localStorage.getItem('academic_theme');
+  } catch (e) {}
+  applyTheme(savedTheme === 'dark' ? 'dark' : 'light');
+
+  $(document).on('click', '#theme-toggle', function() {
+    var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    var nextTheme = isDark ? 'light' : 'dark';
+    applyTheme(nextTheme);
+    try {
+      localStorage.setItem('academic_theme', nextTheme);
+    } catch (e) {}
+  });
+
 })(jQuery);

@@ -29,6 +29,32 @@
   --font-mono: "JetBrains Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --radius-md: 10px;
   --radius-lg: 14px;
+  --navbar-bg: rgba(250, 248, 245, 0.92);
+}
+
+/* Academic Slate Dark Theme Overrides */
+[data-theme="dark"] {
+  --bg-ivory: #0F172A;
+  --bg-ivory-subtle: #1E293B;
+  --bg-surface: #162032;
+  --bg-surface-hover: #1E2C44;
+  --text-navy: #F1F5F9;
+  --text-primary: #CBD5E1;
+  --text-secondary: #94A3B8;
+  --text-muted: #64748B;
+  --accent-navy: #38BDF8;
+  --accent-slate: #60A5FA;
+  --accent-slate-hover: #93C5FD;
+  --accent-slate-soft: rgba(56, 189, 248, 0.12);
+  --accent-gold-soft: rgba(245, 158, 11, 0.14);
+  --accent-gold-border: rgba(245, 158, 11, 0.35);
+  --accent-gold-text: #FCD34D;
+  --border-light: #263449;
+  --border-focus: #3B5273;
+  --shadow-sm: 0 2px 8px rgba(2, 6, 23, 0.35);
+  --shadow-md: 0 10px 28px -6px rgba(2, 6, 23, 0.5), 0 2px 6px -1px rgba(2, 6, 23, 0.3);
+  --shadow-hover: 0 14px 34px -6px rgba(2, 6, 23, 0.65), 0 4px 10px -2px rgba(2, 6, 23, 0.4);
+  --navbar-bg: rgba(15, 23, 42, 0.92);
 }
 
 /*--------------------------------------------------------------
@@ -90,7 +116,7 @@ img {
   left: 0;
   right: 0;
   height: 74px;
-  background: rgba(250, 248, 245, 0.92);
+  background: var(--navbar-bg);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border-light);
@@ -98,6 +124,90 @@ img {
   display: flex;
   align-items: center;
   box-shadow: 0 1px 4px rgba(22, 36, 64, 0.03);
+}
+
+.theme-toggle-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  border: 1px solid var(--border-light);
+  background: var(--bg-surface);
+  color: var(--text-navy);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.22s ease;
+  outline: none !important;
+  box-shadow: var(--shadow-sm);
+}
+
+.theme-toggle-btn svg {
+  fill: none;
+  stroke: currentColor;
+  transition: transform 0.25s ease;
+}
+
+.theme-toggle-btn:hover svg {
+  transform: rotate(-12deg) scale(1.06);
+}
+
+.theme-toggle-btn .icon-sun {
+  display: none;
+}
+
+[data-theme="dark"] .theme-toggle-btn .icon-moon {
+  display: none;
+}
+
+[data-theme="dark"] .theme-toggle-btn .icon-sun {
+  display: block;
+  color: #FBBF24;
+}
+
+.theme-toggle-btn:hover {
+  background: var(--accent-slate-soft);
+  border-color: var(--border-focus);
+  color: var(--accent-slate);
+}
+
+@media (max-width: 991px) {
+  .theme-toggle-btn {
+    margin-right: 48px;
+  }
+}
+
+/* Dark theme adjustments for primary buttons and badges */
+[data-theme="dark"] .btn-academic-primary,
+[data-theme="dark"] .btn-cv-download,
+[data-theme="dark"] .research-filter-btn.active {
+  background: #2563EB;
+  border-color: #3B82F6;
+  color: #FFFFFF;
+}
+
+[data-theme="dark"] .btn-academic-primary:hover,
+[data-theme="dark"] .btn-cv-download:hover {
+  background: #1D4ED8;
+  border-color: #2563EB;
+}
+
+[data-theme="dark"] .social-btn:hover {
+  background: #2563EB;
+  border-color: #3B82F6;
+  color: #FFFFFF;
+}
+
+[data-theme="dark"] .badge-journal {
+  background: rgba(16, 185, 129, 0.15);
+  color: #6EE7B7;
+  border-color: rgba(16, 185, 129, 0.35);
+}
+
+[data-theme="dark"] .badge-project {
+  background: rgba(168, 85, 247, 0.15);
+  color: #D8B4FE;
+  border-color: rgba(168, 85, 247, 0.35);
 }
 
 .nav-container {
